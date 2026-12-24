@@ -169,7 +169,13 @@ const UI = {
   askHint: ["Que sea buena…", "Make it a good one…"], next: ["Siguiente", "Next"],
   contact: ["¿Quieres la respuesta?", "Want an answer to that?"], contact0: ["¿Te escribo?", "Shall I message you?"],
   name: ["Tu nombre", "Your name"], reach: ["Instagram o teléfono", "Instagram or number"], reachHint: ["@tunombre o +34…", "@yourname or +34…"],
-  only: ["Solo si tienes curiosidad. Al enviarlo, aceptas que Mattia te escriba.", "Only if you’re curious. By sending, you agree that Mattia can message you."],
+  only: ["Solo si tienes curiosidad. Mattia recibirá tu contacto, la puntuación, tu pregunta y por qué escaneaste, y podrá escribirte. Tus otras respuestas no le llegan.", "Only if you’re curious. Mattia gets your contact, the score, your question and why you scanned, and can message you. Your other answers aren’t sent to him."],
+  sending: ["Enviando…", "Sending…"], retry: ["Volver a intentarlo", "Try again"],
+  errT: ["La nonna no contesta", "Nonna isn’t picking up"], kept: ["Tus respuestas siguen aquí.", "Your answers are still here."],
+  net: ["No hemos podido conectar. Mira si tienes cobertura.", "We couldn’t connect. Check your signal."],
+  rate: ["Hay demasiada gente jugando a la vez. Prueba dentro de un rato.", "Too many people are playing at once. Try again in a little while."],
+  invalid: ["Hay algún dato que no cuadra. Revísalo.", "Something doesn’t look right. Please check it."],
+  server: ["Algo ha fallado por mi lado. Prueba otra vez en un momento.", "Something broke on my side. Try again in a moment."],
   send: ["Enviar a Mattia", "Send to Mattia"], skip: ["Terminar sin dejar mis datos", "Finish without leaving my details"],
   demo: ["Demo: no se envía ni se guarda nada.", "Demo: nothing is sent or saved."],
   eName: ["Escribe tu nombre.", "Add your name."], eReach: ["Escribe tu usuario de Instagram o un teléfono válido.", "Add your Instagram username or a valid phone number."],
@@ -202,30 +208,27 @@ const Q = [
 ];
 const N = Q.length, STEPS = N + 2;   /* + free question + contact */
 
-/* ---------- Weights: decided by Mattia. Maximums add up to 100. ----------
-   In the live quiz this moves to the server, so nobody can read it. */
-const VALUES = ["humor", "cook", "active", "ambition", "communication", "respect"];   /* six, she picks five */
-const WEIGHTS = {
-  sex: a => a / 5,
-  height: a => a >= 155 && a <= 173 ? 20 : 10,
-  partner: a => a.filter(x => VALUES.includes(x)).length * 4,
-  looking: a => ({ long: 10, short: 5, fun: 3 })[a],
-  home: a => ({ bcn: 10, spain: 5, trip: 2 })[a],
-  sport: a => Math.min(a, 4) * 2,
-  sunday: a => ({ sport: 6, sea: 6, sleep: 4, club: 2 })[a],
-  age: a => a >= 24 && a <= 36 ? 6 : 3
-};                                    /* "why" does not count */
-const score = ans => Math.round(Object.entries(WEIGHTS).reduce((sum, [id, f]) => sum + f(ans[id]), 0));
-
-/* Who leaves the quiz, and on which screen. Checked after every answer. */
-const exit = a => a.single === "no" ? "taken"
-  : a.height > 173 && a.looking !== "fun" ? "nofit"
-  : a.sex < 20 ? "nofit" : "";
+/* ---------- Server ----------
+   Paste the Apps Script web app URL (ends in /exec) between the quotes.
+   Empty = demo: nothing is sent and the score is an example.
+   Weights and exit rules live only on the server. */
+const API_URL = "";
+const DEMO = !API_URL;
+async function api(action, extra = {}) {
+  const body = { action, lang: S.lang, answers: S.ans, ...extra };
+  if (DEMO) return self.QUIZ_DEMO ? self.QUIZ_DEMO(body) : { ok: true, outcome: "fit", score: 80 };
+  const stop = new AbortController(), limit = setTimeout(() => stop.abort(), 25000);
+  try {
+    /* text/plain without extra headers: no CORS preflight, which Apps Script can't answer */
+    const res = await fetch(API_URL, { method: "POST", body: JSON.stringify(body), signal: stop.signal });
+    return await res.json();
+  } catch (e) { return { ok: false, error: "net" }; } finally { clearTimeout(limit); }
+}
 
 /* ---------- State ---------- */
 const $ = s => document.querySelector(s), main = $("#main");
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-const fresh = () => ({ v: 2, scr: "home", i: 0, ans: {}, live: {}, err: "", draft: { ask: "", name: "", reach: "" } });
+const fresh = () => ({ v: 3, scr: "home", i: 0, ans: {}, live: {}, score: 0, err: "", draft: { ask: "", name: "", reach: "" } });
 let S = { lang: /^en/i.test(navigator.language || "") ? "en" : "es", ...fresh() };
 const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 const L = pair => esc(pair[S.lang === "en" ? 1 : 0]);
@@ -282,7 +285,7 @@ function drag(el, { start, move, end }) {
 
 /* ---------- Screens ---------- */
 const TICK = `<svg width="18" height="15" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 8.5 5.5 5.5L18 2"/></svg>`;
-const end = (title, text, demo) => `<section class="scr end"><div class="words"><h1 tabindex="-1">${title}</h1><p class="sub">${t(text)}</p>${demo ? `<p class="tiny">${t("demo")}</p>` : ""}</div><div class="go"><button class="cta" data-do="again">${t("again")}</button></div></section>`;
+const end = (title, text, demo) => `<section class="scr end"><div class="words"><h1 tabindex="-1">${title}</h1><p class="sub">${t(text)}</p>${demo && DEMO ? `<p class="tiny">${t("demo")}</p>` : ""}</div><div class="go"><button class="cta" data-do="again">${t("again")}</button></div></section>`;
 const foot = (q, off, extra = "") => `<div class="foot"><button class="cta" type="button" data-ok="${q.id}" ${off ? "disabled" : ""}>${L(q.ok)}</button>${extra}</div>`;
 const pair = o => L([o[1], o[2]]);
 const sayFor = (q, v) => pair(q.say.filter(x => v >= x[0]).at(-1));
@@ -300,7 +303,7 @@ const SCREENS = {
     <div class="go"><button class="cta" data-do="start">${t("start")}</button></div></section>`,
   quiz: () => `<section class="quiz"><div class="track">${Q.map((q, n) => `<div class="q"><hgroup><p class="count">${t("count", { i: n + 1, n: STEPS })}</p><h2 tabindex="-1">${L(q.q)}</h2>${q.hint ? `<p class="sub" id="picked" role="status">${L(q.hint)}</p>` : ""}</hgroup>${TYPES[q.type](q)}</div>`).join("")}</div></section>`,
   calc: () => `<section class="scr calc"><div class="words"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><h1 tabindex="-1">${t("calc")}</h1><p class="sub">${t("calcSub")}</p></div></section>`,
-  fit: () => { const n = score(S.ans); return `<section class="scr fit"><div class="words"><p class="sub">${t("score")}</p>
+  fit: () => { const n = S.score; return `<section class="scr fit"><div class="words"><p class="sub">${t("score")}</p>
     <div class="ring" role="img" aria-label="${n}%"><svg viewBox="0 0 200 200" fill="none" stroke-width="12" stroke-linecap="round"><circle cx="100" cy="100" r="92" stroke="rgba(255,226,226,.14)"/><circle id="arc" cx="100" cy="100" r="92" stroke="#e5203f" stroke-dasharray="${C} ${C}" stroke-dashoffset="${C}"/></svg><p class="big"><span id="num">0</span><small>%</small></p></div>
     <h1 tabindex="-1">${t(n >= 80 ? "fit80" : n >= 60 ? "fit60" : n >= 40 ? "fit40" : "fit0")}</h1></div><div class="go"><button class="cta" data-do="ask">${t("keep")}</button></div></section>`; },
   ask: () => `<section class="scr step"><div class="words"><p class="count">${t("count", { i: N + 1, n: STEPS })}</p><h1 tabindex="-1">${t("ask")}</h1>
@@ -309,7 +312,8 @@ const SCREENS = {
     <form id="fcon" novalidate><div><label for="name">${t("name")}</label><input id="name" autocomplete="given-name" maxlength="60" value="${esc(S.draft.name)}"></div>
     <div><label for="reach">${t("reach")}</label><input id="reach" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40" placeholder="${t("reachHint")}" value="${esc(S.draft.reach)}"></div>
     <p class="err" role="alert" ${S.err ? "" : "hidden"}>${S.err ? t(S.err) : ""}</p></form><p class="tiny">${t("only")}</p></div>
-    <div class="go"><button class="cta" form="fcon">${t("send")}</button><button class="txt" type="button" data-do="skip">${t("skip")}</button><p class="tiny">${t("demo")}</p></div></section>`,
+    <div class="go"><button class="cta" form="fcon">${t("send")}</button><button class="txt" type="button" data-do="skip">${t("skip")}</button>${DEMO ? `<p class="tiny">${t("demo")}</p>` : ""}</div></section>`,
+  error: () => `<section class="scr end"><div class="words"><h1 tabindex="-1">${t("errT")}</h1><p class="sub">${t(S.err)}</p><p class="tiny">${t("kept")}</p></div><div class="go"><button class="cta" data-do="retry">${t("retry")}</button></div></section>`,
   thanks: () => end(t("thanks", { name: S.draft.name.trim() }), "thanksText", true),
   skipped: () => end(t("skipT"), "skipText"),
   taken: () => end(t("taken"), "takenText"),
@@ -323,7 +327,7 @@ const fill = x => bar.style.transform = `scaleX(${Math.max(0, Math.min(1, x / ST
 const done = () => ({ quiz: S.i + 1, fit: N, ask: N + 1, contact: STEPS })[S.scr] || 0;
 
 /* ---------- Pager ---------- */
-let pager = null, timer = 0;
+let pager = null, timer = 0, run = 0;   /* run: replies for a screen already left are ignored */
 const reach = () => { let n = 0; while (n < N - 1 && Q[n].id in S.ans) n++; return n; };
 function livePager() {
   const track = $(".track"), pages = [...track.children];
@@ -356,11 +360,17 @@ function answer(q, value) {
   S.ans[q.id] = value;
   clearTimeout(timer);
   const next = () => {
-    const out = exit(S.ans); if (out) return show(out);
+    if (q.id === "single" && value === "no") return show("taken");
     const n = Q.indexOf(q);
     if (n < N - 1) goTo(n + 1); else show("calc");
   };
   if (q.type === "choice") timer = setTimeout(next, 240); else next();   /* a beat to see the selection */
+  if (["looking", "height", "sex"].includes(q.id)) leaves();
+}
+/* Asks the server in the background, so the next question never waits. */
+async function leaves() {
+  const mine = run, res = await api("check");
+  if (mine === run && res.ok && res.outcome === "nofit") show("nofit");
 }
 
 /* ---------- Age wheel: native scrolling, so it has the phone's own momentum ---------- */
@@ -413,7 +423,7 @@ function render(enter) {
   if (S.scr === "quiz") livePager();
   if (S.scr === "fit") {
     ring = spring(x => { $("#num").textContent = Math.round(x); $("#arc").style.strokeDashoffset = C * (1 - x / 100); }, 1.1);
-    if (enter) { ring.jump(0); ring.to(score(S.ans)); } else ring.jump(score(S.ans));
+    if (enter) { ring.jump(0); ring.to(S.score); } else ring.jump(S.score);
   }
   if (enter) {
     main.firstElementChild.classList.add("in");
@@ -421,9 +431,28 @@ function render(enter) {
     (S.scr === "quiz" ? main.querySelectorAll("h2")[S.i] : $("h1")).focus({ preventScroll: true });
   }
 }
-function show(scr) {
-  clearTimeout(timer); S.scr = scr; S.err = ""; render(true);
-  if (scr === "calc") timer = setTimeout(() => show("fit"), 1700);
+function show(scr, err = "") {
+  clearTimeout(timer); run++; S.scr = scr; S.err = err; render(true);
+  if (scr === "calc") ask();
+}
+async function ask() {
+  const mine = run, [res] = await Promise.all([api("score"), new Promise(r => setTimeout(r, 1700))]);
+  if (mine !== run) return;
+  if (!res.ok) return show("error", errKey(res.error));
+  if (res.outcome === "nofit") return show("nofit");
+  S.score = res.score; show("fit");
+}
+const errKey = e => ["net", "rate", "invalid"].includes(e) ? e : "server";
+async function send(btn) {
+  const mine = run, d = S.draft; if (btn.disabled) return;
+  btn.disabled = true; btn.innerHTML = t("sending"); $(".err").hidden = true;
+  const res = await api("contact", { name: d.name, reach: d.reach, ask: d.ask, consent: true });
+  if (mine !== run) return;
+  if (res.ok) return show("thanks");
+  const b = $(".cta"); b.disabled = false; b.innerHTML = t("retry"); fail(errKey(res.error));
+}
+function fail(key) {
+  S.err = key; const p = $(".err"); p.innerHTML = t(key); p.hidden = false;
 }
 
 /* ---------- Events ---------- */
@@ -453,6 +482,7 @@ main.addEventListener("click", e => {
   }
   if (act === "start") show("quiz");
   if (act === "ask") show("ask");
+  if (act === "retry") show("calc");
   if (act === "minor") { S = { lang: S.lang, ...fresh() }; show("stop"); }
   if (act === "skip") { S.draft = fresh().draft; show("skipped"); }
   if (act === "again") { S = { lang: S.lang, ...fresh() }; show("home"); }
@@ -470,8 +500,8 @@ main.addEventListener("submit", e => {
   if (e.target.id === "fask") return show("contact");
   const r = S.draft.reach.trim(), phone = /^\+?[\d ]+$/.test(r) && r.replace(/\D/g, "").length >= 6, insta = /^@?(?=.*[a-z])[\w.]{1,30}$/i.test(r);
   const [err, id] = !S.draft.name.trim() ? ["eName", "name"] : !phone && !insta ? ["eReach", "reach"] : [""];
-  if (!err) return show("thanks");
-  S.err = err; const p = $(".err"); p.innerHTML = t(err); p.hidden = false; $("#" + id).focus();
+  if (!err) return send($(".cta"));
+  fail(err); $("#" + id).focus();
 });
 addEventListener("keydown", e => {
   if (S.scr !== "quiz" || e.altKey || e.metaKey || e.ctrlKey || e.target.closest("input")) return;
@@ -483,7 +513,7 @@ addEventListener("keydown", e => {
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => S);
 const start = d => {
-  if (d && d.v === 2 && d.scr in SCREENS) S = { ...S, ...d };
+  if (d && d.v === 3 && d.scr in SCREENS) S = { ...S, ...d };
   thumb.jump(S.lang === "en" ? 1 : 0);
   if (S.scr === "calc") show("calc"); else render();
 };

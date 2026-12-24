@@ -176,6 +176,7 @@ const UI = {
   thanks: ["Hecho, {name}", "Done, {name}"], thanksText: ["Ahora me toca a mí pensar un primer mensaje decente.", "Now it’s on me to come up with a decent first message."],
   skipT: ["Sin problema", "No problem at all"], skipText: ["No se ha guardado nada. Gracias por jugar.", "Nothing was saved. Thanks for playing."],
   taken: ["La honestidad es la mejor política.", "Honesty is the best policy."], takenText: ["Gracias por decirlo. Que os vaya muy bien.", "Thanks for saying so. I wish you both well."],
+  nofit: ["Esta vez no encajamos", "Not a fit this time"], nofitText: ["Me ha gustado que jugaras. No se ha guardado nada.", "I’m glad you played. Nothing was saved."],
   stop: ["Hasta aquí llegamos", "This is where we stop"], stopText: ["Este juego es solo para mayores de 18. No se ha guardado nada. ¡Que vaya muy bien!", "This game is for over-18s only. Nothing was saved. Take care!"],
   again: ["Volver a empezar", "Start over"]
 };
@@ -201,18 +202,24 @@ const Q = [
 ];
 const N = Q.length, STEPS = N + 2;   /* + free question + contact */
 
-/* ---------- Weights: PROVISIONAL, Mattia decides. Maximums add up to 100. ----------
+/* ---------- Weights: decided by Mattia. Maximums add up to 100. ----------
    In the live quiz this moves to the server, so nobody can read it. */
+const VALUES = ["humor", "cook", "active", "ambition", "communication", "respect"];   /* six, she picks five */
 const WEIGHTS = {
-  looking: a => ({ long: 25, short: 12, fun: 5 })[a],
-  home: a => ({ bcn: 15, spain: 8, trip: 3 })[a],
-  partner: a => a.filter(x => ["communication", "humor", "kindness", "honesty", "adventure"].includes(x)).length * 3,
-  sport: a => Math.min(a, 4) / 4 * 15,
-  sunday: a => ({ sport: 10, sea: 10, sleep: 6, club: 3 })[a],
   age: a => a >= 24 && a <= 36 ? 10 : 5,
-  sex: a => a / 10
-};                                    /* height and "why" do not count */
+  height: a => a >= 155 && a <= 173 ? 10 : 5,
+  home: a => ({ bcn: 15, spain: 8, trip: 3 })[a],
+  sunday: a => ({ sport: 10, sea: 10, sleep: 6, club: 3 })[a],
+  sport: a => Math.min(a, 4) / 4 * 15,
+  sex: a => a / 10,
+  partner: a => a.filter(x => VALUES.includes(x)).length * 6
+};                                    /* "looking" and "why" do not count */
 const score = ans => Math.round(Object.entries(WEIGHTS).reduce((sum, [id, f]) => sum + f(ans[id]), 0));
+
+/* Who leaves the quiz, and on which screen. Checked after every answer. */
+const exit = a => a.single === "no" ? "taken"
+  : a.height > 173 && a.looking !== "fun" ? "nofit"
+  : a.sex < 20 ? "nofit" : "";
 
 /* ---------- State ---------- */
 const $ = s => document.querySelector(s), main = $("#main");
@@ -305,6 +312,7 @@ const SCREENS = {
   thanks: () => end(t("thanks", { name: S.draft.name.trim() }), "thanksText", true),
   skipped: () => end(t("skipT"), "skipText"),
   taken: () => end(t("taken"), "takenText"),
+  nofit: () => end(t("nofit"), "nofitText"),
   stop: () => end(t("stop"), "stopText")
 };
 
@@ -347,7 +355,7 @@ function answer(q, value) {
   S.ans[q.id] = value;
   clearTimeout(timer);
   const next = () => {
-    if (q.id === "single" && value === "no") return show("taken");
+    const out = exit(S.ans); if (out) return show(out);
     const n = Q.indexOf(q);
     if (n < N - 1) goTo(n + 1); else show("calc");
   };

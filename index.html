@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quiz de la tarjeta</title>
-<meta name="claude:search" content="Mock of a short bilingual dating quiz reached from the QR code on a paper card. The visitor picks Spanish or English at the top, reads a playful one-line greeting, answers eight questions by tapping or swiping, and sees a result with a demo contact form that sends nothing. Deep wine background, ivory type and buttons, Apple-style spring motion.">
+<meta name="claude:search" content="Mock of a short bilingual dating quiz reached from the QR code on a paper card. The visitor picks Spanish or English at the top, reads a playful one-line greeting, goes through twelve steps with choices, an age wheel, sliders and a pick-five list, and sees a match score, then a free question and a demo contact form that sends nothing. Deep wine background, ivory type and buttons, Apple-style spring motion.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#3d0716">
 <style>
@@ -49,17 +49,54 @@ main{flex:1;display:flex;flex-direction:column}
 .home .sub{font-size:clamp(1.25rem,1.1rem + .7vw,1.5rem);max-width:19em;margin:0 auto}
 .home .tiny{font-size:1.0625rem}
 
-/* Quiz pager */
-.quiz{flex:1;display:flex;flex-direction:column;width:100%;max-width:568px;margin:0 auto;overflow:clip}
-.prog{height:5px;margin:22px 24px 0;border-radius:9px;background:var(--fill);overflow:hidden}
-.prog i{display:block;height:100%;border-radius:9px;background:var(--ivory);transform-origin:0 0}
-.track{flex:1;display:flex;touch-action:pan-y}
-.q{flex:0 0 100%;padding:0 24px;display:flex;flex-direction:column}
-.q hgroup{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:28px 0}
+/* Progress: one segment per step, filled continuously */
+#prog{width:calc(100% - 48px);max-width:520px;height:4px;margin:20px auto 0;overflow:hidden;background:var(--fill);
+  --m:repeating-linear-gradient(90deg,#000 0 calc(100%/12 - 6px),transparent 0 calc(100%/12));-webkit-mask:var(--m);mask:var(--m)}
+#prog i{display:block;height:100%;background:var(--red);transform-origin:0 0}
+
+/* Quiz pager: the frame is fixed, each page scrolls by itself if it has to */
+[data-scr=quiz] #app{height:100%}
+[data-scr=quiz] main{min-height:0}
+.quiz{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;max-width:568px;margin:0 auto;overflow:clip}
+.track{flex:1;min-height:0;display:flex;touch-action:pan-y}
+.q{flex:0 0 100%;padding:0 24px;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none;text-align:center}
+.q::-webkit-scrollbar{display:none}
+.q hgroup{display:grid;gap:12px;margin-top:auto;padding:24px 0 28px}
+.q h2{font-size:clamp(1.8rem,1.3rem + 2.4vw,2.6rem)}
+.q>:nth-child(2){margin-bottom:auto}
+.q .foot{position:sticky;bottom:0;padding-top:20px;display:grid;gap:4px;background:linear-gradient(transparent,var(--deep) 30%)}
 .count{font-size:.9375rem;color:var(--rose);font-variant-numeric:tabular-nums}
+.cta:disabled{background:var(--fill);color:var(--rose);cursor:default;transform:none}
+
+.wheel{height:280px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;padding:112px 0;width:200px;justify-self:center;overscroll-behavior:contain;outline:none;
+  -webkit-mask:linear-gradient(transparent,#000 35% 65%,transparent);mask:linear-gradient(transparent,#000 35% 65%,transparent)}
+.wheel::-webkit-scrollbar{display:none}
+.wheel div{height:56px;display:grid;place-items:center;scroll-snap-align:center;font-size:1.75rem;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;cursor:pointer;will-change:transform}
+.wbox{display:grid;position:relative}
+.wbox::before{content:"";position:absolute;left:50%;top:50%;width:200px;height:60px;transform:translate(-50%,-50%);border-radius:20px;background:var(--fill);box-shadow:inset 0 1px 0 var(--line)}
+.wbox:focus-within::before{outline:3px solid var(--ivory);outline-offset:3px}
+
+.big{font-size:5.5rem;line-height:1;font-weight:650;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.big small{font-size:1.75rem;letter-spacing:-.02em;margin-left:.15em;font-weight:600}
+.slide .sub{min-height:3.4rem;padding-top:8px}
+input[type=range]{appearance:none;-webkit-appearance:none;display:block;width:100%;height:48px;margin:0;background:none;cursor:pointer;touch-action:pan-y;outline-offset:0;border-radius:24px}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--red) var(--p),rgba(255,226,226,.18) 0)}
+input[type=range]::-moz-range-track{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--red) var(--p),rgba(255,226,226,.18) 0)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-13px;border-radius:50%;background:var(--ivory);box-shadow:0 3px 10px rgba(20,0,6,.5);transition:transform .25s cubic-bezier(.2,.9,.3,1)}
+input[type=range]::-moz-range-thumb{width:34px;height:34px;border:0;border-radius:50%;background:var(--ivory);box-shadow:0 3px 10px rgba(20,0,6,.5)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
+.ends{display:flex;justify-content:space-between;color:var(--rose);font-size:.9375rem}
+
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.chips button{min-height:44px;padding:8px 16px;border-radius:99px;background:var(--fill);box-shadow:inset 0 1px 0 var(--line);font-size:1rem;font-weight:530;transition:background .2s,color .2s,opacity .2s,transform .35s cubic-bezier(.2,.9,.3,1)}
+.chips button:active{transform:scale(.95);transition-duration:.09s}
+.chips [aria-pressed=true]{background:var(--ivory);color:var(--wine)}
+.chips.full [aria-pressed=false]{opacity:.45}
+
 .opts{display:grid;gap:10px}
-.opt{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:64px;padding:12px 22px;border-radius:22px;background:var(--fill);box-shadow:inset 0 1px 0 var(--line);text-align:start;font-size:1.125rem;line-height:1.25;font-weight:530;transition:transform .35s cubic-bezier(.2,.9,.3,1),background .2s,color .2s}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:64px;padding:12px 16px 12px 22px;border-radius:22px;background:var(--fill);box-shadow:inset 0 1px 0 var(--line);text-align:left;font-size:1.125rem;line-height:1.25;font-weight:530;transition:transform .35s cubic-bezier(.2,.9,.3,1),background .2s,color .2s}
 @media(hover:hover){.opt:hover{background:rgba(255,226,226,.17)}}
+.opt span{flex:1}
 .opt svg{flex:none;opacity:0;transform:scale(.5);transition:.25s cubic-bezier(.2,.9,.3,1)}
 .opt[aria-pressed=true]{background:var(--ivory);color:var(--wine)}
 .opt[aria-pressed=true] svg{opacity:1;transform:none}
@@ -68,32 +105,33 @@ main{flex:1;display:flex;flex-direction:column}
 .dots i:nth-child(2){animation-delay:.18s}.dots i:nth-child(3){animation-delay:.36s}
 @keyframes dot{from{opacity:.25;transform:scale(.7)}}
 
-.fit .words{flex:none;gap:8px;text-align:center;padding:26px 0 0}
-.score{font-size:6.5rem;line-height:.95;font-weight:650;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
-.score small{display:block;font-size:1.0625rem;line-height:1.4;font-weight:500;letter-spacing:0;color:var(--rose);margin-bottom:12px}
-form{display:grid;gap:12px;margin-top:22px}
-.box{border-radius:22px;background:var(--fill);box-shadow:inset 0 1px 0 var(--line)}
-.f{display:grid;grid-template-columns:7rem 1fr;align-items:center;padding-left:20px;position:relative}
-.f+.f::before{content:"";position:absolute;left:20px;right:0;top:0;height:1px;background:var(--line)}
-.f input{min-height:54px;width:100%;border:0;background:none;padding:0 18px 0 0;font-size:1.0625rem;outline:none}
-.f input::placeholder{color:var(--rose);opacity:.8}
-.f:focus-within{box-shadow:0 0 0 2px var(--ivory);border-radius:16px}
-.ok{display:flex;align-items:center;gap:14px;min-height:48px;cursor:pointer}
-.ok input{appearance:none;-webkit-appearance:none;flex:none;margin:0;width:50px;height:30px;border-radius:99px;background:rgba(255,226,226,.24);position:relative;transition:background .25s;cursor:pointer}
-.ok input::after{content:"";position:absolute;top:2px;left:2px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(20,0,6,.35);transition:transform .3s cubic-bezier(.2,.9,.3,1)}
-.ok input:checked{background:var(--red)}
-.ok input:checked::after{transform:translateX(20px)}
+.ring{position:relative;width:min(64vw,34vh,260px);aspect-ratio:1;margin:0 auto 14px;display:grid;place-items:center}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.fit{text-align:center}
+.fit h1{font-size:clamp(1.7rem,1.3rem + 2vw,2.2rem)}
+.step{text-align:center}
+.step .words{gap:12px}
+.step h1{font-size:clamp(1.9rem,1.3rem + 3vw,2.6rem)}
+.step form{margin-top:14px;text-align:left}
+.step label{display:block;color:var(--rose);margin:0 0 6px 4px}
+.step input,.step textarea{display:block;width:100%;min-height:58px;padding:14px 20px;border:0;border-radius:20px;background:var(--fill);box-shadow:inset 0 1px 0 var(--line);font:inherit;font-size:1.125rem;color:inherit;resize:none}
+.step textarea{min-height:140px}
+.step ::placeholder{color:var(--rose);opacity:.8}
+.step .go{display:grid;gap:6px}
+.step .go .tiny{padding-top:4px}
+form{display:grid;gap:16px}
 .err{background:var(--ivory);color:#a30d2a;border-radius:16px;padding:10px 18px;font-weight:550;font-size:1rem}
 
 @media(min-width:860px) and (min-height:520px){
   .scr{max-width:640px}
-  .home,.end{flex:0 1 auto}
-  .home .words,.end .words{padding-bottom:36px}
+  .home,.end,.fit{flex:0 1 auto}
+  .home .words,.end .words,.fit .words{padding-bottom:36px}
   .go{width:100%;max-width:360px;margin:0 auto}
-  .fit{max-width:520px}
-  .quiz{flex:0 1 640px;margin:auto}
+  .scr.step{flex:0 1 auto;max-width:480px}
+  [data-scr=quiz] #app{padding-bottom:40px}
+  .quiz{flex:0 1 720px;margin:auto}
 }
-@media(max-height:640px){.words{gap:12px;padding:20px 0}.opt{min-height:54px}.q hgroup{padding:16px 0}}
+@media(max-height:640px){.words{gap:12px;padding:20px 0}.opt{min-height:54px}.q hgroup{padding:14px 0 16px}.wheel{height:224px;padding:84px 0}.big{font-size:4rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}.dots i{animation:none}.in{animation:fade .2s both}@keyframes fade{from{opacity:0}}}
 @media(prefers-contrast:more){:root{--rose:#ffe4e4;--fill:#5c1528;--line:#ffd9d9}}
 </style>
@@ -108,79 +146,82 @@ form{display:grid;gap:12px;margin-top:22px}
       <button type="button" data-lang="en" lang="en">English</button>
     </div>
   </header>
+  <div id="prog" role="progressbar" aria-valuemin="1" aria-valuemax="12" hidden><i></i></div>
   <main id="main"></main>
 </div>
 <script>
 "use strict";
 {
-/* ---------- Texts ---------- */
+/* ---------- Texts: always [español, english] ---------- */
 const UI = {
-  es: {
-    back: "Atrás", title: "Lo has escaneado.\nValiente.",
-    sub: "Puede que sea lo mejor que te ha pasado en la vida.",
-    time: "Se tarda un minuto.", start: "Vamos a verlo",
-    count: "Pregunta {i} de {n}",
-    calc: "Un momento, lo consulto con mi nonna", calcSub: "Está mirando tus respuestas.",
-    fit: "Oye, encajamos", fitHigh: "Mi nonna ya pone la mesa", of: "de 100",
-    fitText: "Si te apetece que nos veamos, dime cómo te encuentro.",
-    name: "Nombre", phone: "Teléfono", insta: "Instagram", hint: "Teléfono o Instagram. Con uno basta.",
-    consent: "Sí, quiero que Mattia me escriba", send: "Enviar a Mattia", skip: "Terminar sin dejar mis datos",
-    demo: "Demo: no se envía ni se guarda nada.",
-    eName: "Escribe tu nombre.", eContact: "Deja un teléfono o tu Instagram.", ePhone: "Revisa el teléfono: solo cifras, espacios y un + al principio.",
-    eInsta: "Revisa el usuario de Instagram: letras, números, puntos y guiones bajos.", eConsent: "Activa el permiso para que pueda escribirte.",
-    thanks: "Hecho, {name}", thanksText: "Ahora me toca a mí pensar un primer mensaje decente.",
-    skipT: "Sin problema", skipText: "No se ha guardado nada. Mi tarjeta sigue sirviendo de marcapáginas.",
-    nofit: "Esta vez no encajamos", nofitText: "Me ha gustado que jugaras. Quédate la tarjeta, que de marcapáginas funciona.",
-    stop: "Hasta aquí llegamos", stopText: "Este juego es solo para mayores de 18. No se ha guardado nada. ¡Que vaya muy bien!",
-    again: "Volver a empezar"
-  },
-  en: {
-    back: "Back", title: "You scanned it.\nBold.",
-    sub: "Might be the best thing that’s ever happened to you.",
-    time: "Takes about a minute.", start: "Let’s find out",
-    count: "Question {i} of {n}",
-    calc: "One second, I’m asking my nonna", calcSub: "She’s reading your answers.",
-    fit: "Look at that, we fit", fitHigh: "My nonna is setting the table", of: "out of 100",
-    fitText: "If you’d like to meet up, tell me how to find you.",
-    name: "Name", phone: "Phone", insta: "Instagram", hint: "Phone or Instagram. One is plenty.",
-    consent: "Yes, I’d like Mattia to message me", send: "Send to Mattia", skip: "Finish without leaving my details",
-    demo: "Demo: nothing is sent or saved.",
-    eName: "Add your name.", eContact: "Leave a phone number or your Instagram.", ePhone: "Check the phone number: digits, spaces and a + at the start only.",
-    eInsta: "Check the Instagram username: letters, numbers, dots and underscores.", eConsent: "Turn on permission so I can message you.",
-    thanks: "Done, {name}", thanksText: "Now it’s on me to come up with a decent first message.",
-    skipT: "No problem at all", skipText: "Nothing was saved. The card still makes a good bookmark.",
-    nofit: "Not a fit this time", nofitText: "I’m glad you played. Keep the card, it makes a good bookmark.",
-    stop: "This is where we stop", stopText: "This game is for over-18s only. Nothing was saved. Take care!",
-    again: "Start over"
-  }
+  back: ["Atrás", "Back"], title: ["Lo has escaneado.\nValiente.", "You scanned it.\nBold."],
+  sub: ["Puede que sea lo mejor que te ha pasado en la vida.", "Might be the best thing that’s ever happened to you."],
+  time: ["Se tarda un minuto.", "Takes about a minute."], start: ["Vamos a verlo", "Let’s find out"],
+  count: ["{i} de {n}", "{i} of {n}"], progress: ["Progreso", "Progress"],
+  minor: ["Tengo menos de 18", "I’m under 18"], picked: ["{i} de {n} elegidas", "{i} of {n} picked"],
+  calc: ["Un momento, lo consulto con mi nonna", "One second, I’m asking my nonna"], calcSub: ["Está mirando tus respuestas.", "She’s reading your answers."],
+  score: ["Nuestra compatibilidad", "Our match score"], keep: ["Seguir", "Keep going"],
+  fit80: ["Mi nonna ya pone la mesa.", "My nonna is setting the table."],
+  fit60: ["Hay química, con algún giro de guion. Me gusta.", "There’s chemistry, plus a few plot twists. I like it."],
+  fit40: ["Los polos opuestos se atraen, dicen.", "Opposites attract, or so they say."],
+  fit0: ["Sobre el papel, un desastre. Las mejores historias empiezan así.", "On paper, a disaster. The best stories start that way."],
+  ask: ["Te toca. Pregúntame lo que quieras.", "Your turn. Ask me anything."], askLabel: ["Una pregunta para Mattia", "One question for Mattia"],
+  askHint: ["Que sea buena…", "Make it a good one…"], next: ["Siguiente", "Next"],
+  contact: ["¿Quieres la respuesta?", "Want an answer to that?"], contact0: ["¿Te escribo?", "Shall I message you?"],
+  name: ["Tu nombre", "Your name"], reach: ["Instagram o teléfono", "Instagram or number"], reachHint: ["@tunombre o +34…", "@yourname or +34…"],
+  only: ["Solo si tienes curiosidad. Al enviarlo, aceptas que Mattia te escriba.", "Only if you’re curious. By sending, you agree that Mattia can message you."],
+  send: ["Enviar a Mattia", "Send to Mattia"], skip: ["Terminar sin dejar mis datos", "Finish without leaving my details"],
+  demo: ["Demo: no se envía ni se guarda nada.", "Demo: nothing is sent or saved."],
+  eName: ["Escribe tu nombre.", "Add your name."], eReach: ["Escribe tu usuario de Instagram o un teléfono válido.", "Add your Instagram username or a valid phone number."],
+  thanks: ["Hecho, {name}", "Done, {name}"], thanksText: ["Ahora me toca a mí pensar un primer mensaje decente.", "Now it’s on me to come up with a decent first message."],
+  skipT: ["Sin problema", "No problem at all"], skipText: ["No se ha guardado nada. Gracias por jugar.", "Nothing was saved. Thanks for playing."],
+  taken: ["La honestidad es la mejor política.", "Honesty is the best policy."], takenText: ["Gracias por decirlo. Que os vaya muy bien.", "Thanks for saying so. I wish you both well."],
+  stop: ["Hasta aquí llegamos", "This is where we stop"], stopText: ["Este juego es solo para mayores de 18. No se ha guardado nada. ¡Que vaya muy bien!", "This game is for over-18s only. Nothing was saved. Take care!"],
+  again: ["Volver a empezar", "Start over"]
 };
-/* Each option: [id, español, english]. Ids match the existing backend. */
-const Q = [
-  { id: "age", es: "¿Cuántos años tienes?", en: "How old are you?", o: [["a", "Menos de 18", "Under 18"], ["b", "18 a 24", "18 to 24"], ["c", "25 a 34", "25 to 34"], ["d", "35 o más", "35 or over"]] },
-  { id: "single", es: "¿Cómo andas de amores?", en: "What’s your love life up to?", o: [["a", "Soltera", "Single"], ["b", "Es complicado", "It’s complicated"], ["c", "Tengo pareja", "I’m with someone"]] },
-  { id: "looking", es: "¿Y qué te apetece?", en: "So what are you after?", o: [["a", "Algo serio", "Something serious"], ["b", "Ir viendo", "Let’s see where it goes"], ["c", "Solo amistad", "Just friends"]] },
-  { id: "smoke", es: "¿Fumas?", en: "Do you smoke?", o: [["a", "No", "No"], ["b", "Solo de fiesta", "Only at parties"], ["c", "Sí", "Yes"]] },
-  { id: "pizza", es: "¿Piña en la pizza?", en: "Pineapple on pizza?", hes: "Recuerda que esto lo va a leer un italiano.", hen: "Remember, an Italian is going to read this.", o: [["a", "Jamás", "Never"], ["b", "Alguna vez", "It has happened"], ["c", "Siempre, y sin remordimientos", "Always, no regrets"]] },
-  { id: "sunday", es: "Domingo, doce del mediodía. ¿Dónde estás?", en: "Sunday, noon. Where are you?", o: [["a", "En la playa o en el monte", "On a beach or up a hill"], ["b", "De vermut, y va para largo", "At a vermouth that will run long"], ["c", "Sofá, manta y serie", "Sofa, blanket, series"], ["d", "Aún no he vuelto del sábado", "Still not home from Saturday"]] },
-  { id: "plan", es: "Primera cita. ¿Qué hacemos?", en: "First date. What are we doing?", o: [["a", "Un café", "Coffee"], ["b", "Unas copas", "Drinks"], ["c", "Cenar", "Dinner"], ["d", "Sorpréndeme", "Surprise me"]] },
-  { id: "text", es: "Te escriben. ¿Cuándo contestas?", en: "You get a text. When do you reply?", o: [["a", "En minutos", "Within minutes"], ["b", "En unas horas", "In a few hours"], ["c", "Con la próxima luna llena", "Next full moon"]] }
-];
-const N = Q.length;
 
-/* MOCK ONLY: simulates the result. In the real quiz the server decides, so the rules stay private. */
-const DEMO = {
-  out: a => a.single === "c" || a.looking === "c",
-  minus: { singleb: 12, lookingb: 4, smokeb: 3, smokec: 8, pizzab: 5, pizzac: 15, sundayc: 2, textb: 3, textc: 9 },
-  score: a => 98 - Object.entries(a).reduce((s, [k, v]) => s + (DEMO.minus[k + v] || 0), 0)
-};
+/* ---------- Questions ----------
+   type: choice (o: [id, español, english]) | wheel | slider | picks
+   say: [from this value up, español, english] */
+const Q = [
+  { id: "single", type: "choice", q: ["¿Estás soltera?", "Are you single?"], o: [["yes", "Sí", "Yes"], ["no", "No", "No"]] },
+  { id: "age", type: "wheel", q: ["¿Cuántos años tienes?", "How old are you?"], min: 18, max: 80, at: 28, ok: ["Esa es mi edad", "That’s my age"] },
+  { id: "looking", type: "choice", q: ["¿Qué buscas?", "What are you looking for?"], o: [["long", "Algo a largo plazo", "Long term"], ["short", "Algo a corto plazo", "Short term"], ["fun", "Solo diversión", "Only fun"]] },
+  { id: "height", type: "slider", q: ["Por pura ciencia: ¿cuánto mides?", "Purely for science: how tall are you?"], min: 150, max: 210, step: 1, at: 168, unit: "cm", ends: ["150 cm", "210+ cm"], ok: ["Esa soy yo", "That’s me"],
+    say: [[150, "Concentrada, como un buen espresso.", "Concentrated, like a good espresso."], [163, "Altura de abrazo perfecta.", "Perfect hugging height."], [174, "En los conciertos se ve todo.", "Great view at concerts."], [184, "Tú alcanzas la estantería de arriba.", "You get the top shelf."]] },
+  { id: "home", type: "choice", q: ["¿Dónde está tu casa últimamente?", "Where’s home these days?"], o: [["bcn", "Barcelona", "Barcelona"], ["spain", "En otra parte de España", "Elsewhere in Spain"], ["trip", "Solo estoy de vacaciones", "Just here on holiday"]] },
+  { id: "sunday", type: "choice", q: ["Domingo, ocho de la mañana. ¿Dónde estás?", "It’s 8am on a Sunday. Where are you?"], o: [["sport", "Por ahí, haciendo deporte", "Out doing sport"], ["sleep", "Durmiendo. Despiértame a las doce", "Asleep. Wake me at noon"], ["club", "Todavía en la discoteca", "Still at the club"], ["sea", "En el mar, disfrutando de la brisa", "By the sea, enjoying the breeze"]] },
+  { id: "sport", type: "slider", q: ["¿Cuántas veces a la semana haces deporte?", "How many times a week do you work out?"], min: 0, max: 7, step: 1, at: 3, unit: "×", ends: ["0", "7"], ok: ["Así es", "That’s right"],
+    say: [[0, "El sofá también es un deporte.", "The sofa is a sport too."], [1, "Lo justo para decir que sí.", "Just enough to say yes."], [3, "Buen ritmo.", "Nice rhythm."], [5, "Vale, me toca ponerme las pilas.", "Okay, I need to step it up."], [7, "¿Y cuándo descansas?", "And when do you rest?"]] },
+  { id: "sex", type: "slider", q: ["En una relación, ¿qué importancia tiene el sexo para ti?", "In a relationship, how important is sex to you?"], min: 0, max: 100, step: 5, at: 50, unit: "%", ends: ["0%", "100%"], ok: ["Lo confirmo", "Lock it in"],
+    say: [[0, "Hay cosas más importantes.", "Other things matter more."], [30, "Cuenta, sin ser lo principal.", "It counts, but it isn’t the main thing."], [55, "Importante, junto con lo demás.", "Important, along with the rest."], [80, "Muy importante. Anotado.", "Very important. Noted."]] },
+  { id: "partner", type: "picks", n: 5, q: ["¿Qué es lo más importante en una pareja?", "What matters most in a partner?"], ok: ["Estas cinco", "These five"], hint: ["Elige cinco.", "Pick five."],
+    o: [["communication", "Buena comunicación", "Good communication"], ["humor", "Humor", "Humor"], ["ambition", "Ambición", "Ambition"], ["kindness", "Amabilidad", "Kindness"], ["loyalty", "Lealtad", "Loyalty"], ["adventure", "Espíritu aventurero", "A sense of adventure"], ["maturity", "Madurez emocional", "Emotional maturity"], ["honesty", "Honestidad", "Honesty"], ["respect", "Respeto", "Respect"], ["confidence", "Seguridad en sí mismo", "Confidence"], ["curiosity", "Curiosidad", "Curiosity"], ["spontaneity", "Espontaneidad", "Spontaneity"], ["generosity", "Generosidad", "Generosity"], ["patience", "Paciencia", "Patience"], ["family", "Valores familiares", "Family values"], ["active", "Una vida activa", "An active lifestyle"], ["listener", "Saber escuchar", "Being a good listener"], ["cook", "Que sepa cocinar", "Can cook"]] },
+  { id: "why", type: "choice", q: ["Sé sincera: ¿por qué lo has escaneado?", "Be honest: why did you scan this?"], o: [["hinge", "Yo también paso de Hinge, y esto me flipa", "I’m also over Hinge, and this is fucking awesome"], ["sign", "Borré las apps. Parecía una señal", "Deleted the apps. This felt like a sign"], ["who", "Vi quién lo llevaba en la mano 👀", "I saw who was holding it 👀"], ["menu", "Pensaba que era la carta 🍕", "Thought it was the menu 🍕"]] }
+];
+const N = Q.length, STEPS = N + 2;   /* + free question + contact */
+
+/* ---------- Weights: PROVISIONAL, Mattia decides. Maximums add up to 100. ----------
+   In the live quiz this moves to the server, so nobody can read it. */
+const WEIGHTS = {
+  looking: a => ({ long: 25, short: 12, fun: 5 })[a],
+  home: a => ({ bcn: 15, spain: 8, trip: 3 })[a],
+  partner: a => a.filter(x => ["communication", "humor", "kindness", "honesty", "adventure"].includes(x)).length * 3,
+  sport: a => Math.min(a, 4) / 4 * 15,
+  sunday: a => ({ sport: 10, sea: 10, sleep: 6, club: 3 })[a],
+  age: a => a >= 24 && a <= 36 ? 10 : 5,
+  sex: a => a / 10
+};                                    /* height and "why" do not count */
+const score = ans => Math.round(Object.entries(WEIGHTS).reduce((sum, [id, f]) => sum + f(ans[id]), 0));
 
 /* ---------- State ---------- */
 const $ = s => document.querySelector(s), main = $("#main");
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-const fresh = () => ({ scr: "home", i: 0, ans: {}, score: 0, err: "", draft: { name: "", phone: "", insta: "", consent: false } });
+const fresh = () => ({ v: 2, scr: "home", i: 0, ans: {}, live: {}, err: "", draft: { ask: "", name: "", reach: "" } });
 let S = { lang: /^en/i.test(navigator.language || "") ? "en" : "es", ...fresh() };
 const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
-const t = (k, v = {}) => esc(UI[S.lang][k].replace(/\{(\w+)\}/g, (m, x) => x in v ? v[x] : m));
+const L = pair => esc(pair[S.lang === "en" ? 1 : 0]);
+const t = (k, v = {}) => esc(UI[k][S.lang === "en" ? 1 : 0].replace(/\{(\w+)\}/g, (m, x) => x in v ? v[x] : m));
 
 /* ---------- Spring: always starts from the live value and velocity ---------- */
 function spring(set, response = .4, damping = 1) {
@@ -210,7 +251,7 @@ const band = (d, size) => d * size * .55 / (size + .55 * Math.abs(d));
 /* 1:1 horizontal drag. Commits after 10px and leaves vertical scrolling alone. */
 function drag(el, { start, move, end }) {
   let id = null, x0, y0, on, hist, moved = false;
-  el.addEventListener("pointerdown", e => { if (id !== null || e.button) return; id = e.pointerId; x0 = e.clientX; y0 = e.clientY; on = moved = false; hist = [[e.timeStamp, x0]]; });
+  el.addEventListener("pointerdown", e => { if (id !== null || e.button || e.target.closest("input")) return; id = e.pointerId; x0 = e.clientX; y0 = e.clientY; on = moved = false; hist = [[e.timeStamp, x0]]; });
   el.addEventListener("pointermove", e => {
     if (e.pointerId !== id) return;
     const dx = e.clientX - x0;
@@ -232,41 +273,60 @@ function drag(el, { start, move, end }) {
 }
 
 /* ---------- Screens ---------- */
-const TICK = `<svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 8.5 5.5 5.5L18 2"/></svg>`;
+const TICK = `<svg width="18" height="15" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 8.5 5.5 5.5L18 2"/></svg>`;
 const end = (title, text, demo) => `<section class="scr end"><div class="words"><h1 tabindex="-1">${title}</h1><p class="sub">${t(text)}</p>${demo ? `<p class="tiny">${t("demo")}</p>` : ""}</div><div class="go"><button class="cta" data-do="again">${t("again")}</button></div></section>`;
+const foot = (q, off, extra = "") => `<div class="foot"><button class="cta" type="button" data-ok="${q.id}" ${off ? "disabled" : ""}>${L(q.ok)}</button>${extra}</div>`;
+const pair = o => L([o[1], o[2]]);
+const sayFor = (q, v) => pair(q.say.filter(x => v >= x[0]).at(-1));
+const valueOf = q => S.live[q.id] ?? S.ans[q.id] ?? q.at;
+const TYPES = {
+  choice: q => `<div class="opts">${q.o.map(o => `<button class="opt" type="button" data-q="${q.id}" data-o="${o[0]}" aria-pressed="${S.ans[q.id] === o[0]}"><span>${pair(o)}</span>${TICK}</button>`).join("")}</div>`,
+  wheel: q => `<div class="wbox"><div class="wheel" tabindex="0" role="spinbutton" aria-label="${L(q.q)}" aria-valuemin="${q.min}" aria-valuemax="${q.max}">${Array.from({ length: q.max - q.min + 1 }, (_, i) => `<div>${q.min + i}</div>`).join("")}</div></div>${foot(q, false, `<button class="txt" type="button" data-do="minor">${t("minor")}</button>`)}`,
+  slider: q => { const v = valueOf(q); return `<div class="slide"><p class="big"><span>${v}</span><small>${q.unit}</small></p><p class="sub">${sayFor(q, v)}</p>
+    <input type="range" id="r-${q.id}" data-r="${q.id}" min="${q.min}" max="${q.max}" step="${q.step}" value="${v}" aria-label="${L(q.q)}" aria-valuetext="${v} ${q.unit}"><div class="ends"><span>${q.ends[0]}</span><span>${q.ends[1]}</span></div></div>${foot(q)}`; },
+  picks: q => `<div class="chips">${q.o.map(o => `<button type="button" data-pick="${o[0]}" aria-pressed="false">${pair(o)}</button>`).join("")}</div>${foot(q, true)}`
+};
+const C = 2 * Math.PI * 92;
 const SCREENS = {
   home: () => `<section class="scr home"><div class="words"><h1 tabindex="-1">${t("title")}</h1><p class="sub">${t("sub")}</p><p class="tiny">${t("time")}</p></div>
     <div class="go"><button class="cta" data-do="start">${t("start")}</button></div></section>`,
-  quiz: () => `<section class="quiz"><div class="prog"><i></i></div><div class="track">${Q.map((q, n) => `<div class="q"><hgroup><p class="count">${t("count", { i: n + 1, n: N })}</p><h2 tabindex="-1">${esc(q[S.lang])}</h2>${q.hes ? `<p class="sub">${esc(q["h" + S.lang])}</p>` : ""}</hgroup>
-    <div class="opts">${q.o.map(o => `<button class="opt" type="button" data-q="${n}" data-o="${o[0]}" aria-pressed="${S.ans[q.id] === o[0]}"><span>${esc(o[S.lang === "es" ? 1 : 2])}</span>${TICK}</button>`).join("")}</div></div>`).join("")}</div></section>`,
+  quiz: () => `<section class="quiz"><div class="track">${Q.map((q, n) => `<div class="q"><hgroup><p class="count">${t("count", { i: n + 1, n: STEPS })}</p><h2 tabindex="-1">${L(q.q)}</h2>${q.hint ? `<p class="sub" id="picked" role="status">${L(q.hint)}</p>` : ""}</hgroup>${TYPES[q.type](q)}</div>`).join("")}</div></section>`,
   calc: () => `<section class="scr calc"><div class="words"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><h1 tabindex="-1">${t("calc")}</h1><p class="sub">${t("calcSub")}</p></div></section>`,
-  fit: () => `<section class="scr fit"><div class="words"><p class="score">${S.score}<small>${t("of")}</small></p><h1 tabindex="-1">${t(S.score >= 80 ? "fitHigh" : "fit")}</h1><p class="sub">${t("fitText")}</p></div>
-    <form novalidate><div class="box">
-      ${[["name", "text", "given-name", 60], ["phone", "tel", "tel", 25], ["insta", "text", "off", 31]].map(f => `<div class="f"><label for="${f[0]}">${t(f[0])}</label><input id="${f[0]}" type="${f[1]}" autocomplete="${f[2]}" maxlength="${f[3]}" ${f[0] === "insta" ? `placeholder="@" autocapitalize="none" spellcheck="false"` : ""} value="${esc(S.draft[f[0]])}"></div>`).join("")}
-    </div><p class="tiny">${t("hint")}</p>
-    <label class="ok"><input type="checkbox" role="switch" id="consent" ${S.draft.consent ? "checked" : ""}><span>${t("consent")}</span></label>
-    <p class="err" role="alert" ${S.err ? "" : "hidden"}>${S.err ? t(S.err) : ""}</p>
-    <button class="cta">${t("send")}</button><button class="txt" type="button" data-do="skip">${t("skip")}</button><p class="tiny" style="text-align:center">${t("demo")}</p></form></section>`,
+  fit: () => { const n = score(S.ans); return `<section class="scr fit"><div class="words"><p class="sub">${t("score")}</p>
+    <div class="ring" role="img" aria-label="${n}%"><svg viewBox="0 0 200 200" fill="none" stroke-width="12" stroke-linecap="round"><circle cx="100" cy="100" r="92" stroke="rgba(255,226,226,.14)"/><circle id="arc" cx="100" cy="100" r="92" stroke="#e5203f" stroke-dasharray="${C} ${C}" stroke-dashoffset="${C}"/></svg><p class="big"><span id="num">0</span><small>%</small></p></div>
+    <h1 tabindex="-1">${t(n >= 80 ? "fit80" : n >= 60 ? "fit60" : n >= 40 ? "fit40" : "fit0")}</h1></div><div class="go"><button class="cta" data-do="ask">${t("keep")}</button></div></section>`; },
+  ask: () => `<section class="scr step"><div class="words"><p class="count">${t("count", { i: N + 1, n: STEPS })}</p><h1 tabindex="-1">${t("ask")}</h1>
+    <form id="fask" novalidate><div><label for="ask">${t("askLabel")}</label><textarea id="ask" maxlength="300" placeholder="${t("askHint")}">${esc(S.draft.ask)}</textarea></div></form></div><div class="go"><button class="cta" form="fask">${t("next")}</button></div></section>`,
+  contact: () => `<section class="scr step"><div class="words"><p class="count">${t("count", { i: STEPS, n: STEPS })}</p><h1 tabindex="-1">${t(S.draft.ask.trim() ? "contact" : "contact0")}</h1>
+    <form id="fcon" novalidate><div><label for="name">${t("name")}</label><input id="name" autocomplete="given-name" maxlength="60" value="${esc(S.draft.name)}"></div>
+    <div><label for="reach">${t("reach")}</label><input id="reach" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40" placeholder="${t("reachHint")}" value="${esc(S.draft.reach)}"></div>
+    <p class="err" role="alert" ${S.err ? "" : "hidden"}>${S.err ? t(S.err) : ""}</p></form><p class="tiny">${t("only")}</p></div>
+    <div class="go"><button class="cta" form="fcon">${t("send")}</button><button class="txt" type="button" data-do="skip">${t("skip")}</button><p class="tiny">${t("demo")}</p></div></section>`,
   thanks: () => end(t("thanks", { name: S.draft.name.trim() }), "thanksText", true),
   skipped: () => end(t("skipT"), "skipText"),
-  nofit: () => end(t("nofit"), "nofitText"),
+  taken: () => end(t("taken"), "takenText"),
   stop: () => end(t("stop"), "stopText")
 };
 
+/* ---------- Progress ---------- */
+const prog = $("#prog"), bar = $("#prog i");
+const fill = x => bar.style.transform = `scaleX(${Math.max(0, Math.min(1, x / STEPS))})`;
+const done = () => ({ quiz: S.i + 1, fit: N, ask: N + 1, contact: STEPS })[S.scr] || 0;
+
 /* ---------- Pager ---------- */
 let pager = null, timer = 0;
-const reach = () => { let n = 0; while (n < N - 1 && S.ans[Q[n].id]) n++; return n; };
+const reach = () => { let n = 0; while (n < N - 1 && Q[n].id in S.ans) n++; return n; };
 function livePager() {
-  const track = $(".track"), bar = $(".prog i"), pages = [...track.children];
-  const paint = x => { track.style.transform = `translateX(${-x * 100}%)`; bar.style.transform = `scaleX(${Math.max(.02, Math.min(1, (x + 1) / N))})`; };
+  const track = $(".track"), pages = [...track.children];
+  const paint = x => { track.style.transform = `translateX(${-x * 100}%)`; fill(x + 1); };
   pager = spring(paint, .42);
-  pager.page = n => { S.i = n; pages.forEach((p, i) => p.inert = i !== n); };
+  pager.page = n => { S.i = n; pages.forEach((p, i) => p.inert = i !== n); prog.setAttribute("aria-valuenow", n + 1); };
   pager.page(S.i); pager.jump(S.i);
   let from = 0, max = 0;
   drag(track, {
     start() { clearTimeout(timer); pager.stop(); from = pager.x; max = reach(); },
     move(dx) {
-      const w = track.clientWidth; let x = from - dx / w;
+      let x = from - dx / track.clientWidth;
       if (x < 0) x = band(x, 1); if (x > max) x = max + band(x - max, 1);
       pager.x = x; paint(x);
     },
@@ -276,30 +336,76 @@ function livePager() {
       goTo(Math.max(0, S.i - 1, Math.min(near, S.i + 1, max)), v);   /* one page at a time */
     }
   });
+  liveWheel(); main.querySelectorAll("[data-r]").forEach(paintRange); paintPicks();
 }
-function goTo(n, v) { pager.page(n); pager.to(n, v); main.querySelectorAll(".q h2")[n].focus({ preventScroll: true }); }
-
-function pick(btn) {
-  const n = +btn.dataset.q, q = Q[n];
-  S.ans[q.id] = btn.dataset.o;
-  btn.parentNode.querySelectorAll(".opt").forEach(b => b.setAttribute("aria-pressed", b === btn));
+function goTo(n, v) {
+  pager.page(n); pager.to(n, v);
+  const page = $(".track").children[n]; page.scrollTop = 0;
+  page.querySelector("h2").focus({ preventScroll: true });
+}
+function answer(q, value) {
+  S.ans[q.id] = value;
   clearTimeout(timer);
-  timer = setTimeout(() => {
-    if (q.id === "age" && S.ans.age === "a") { S.ans = {}; return show("stop"); }
+  const next = () => {
+    if (q.id === "single" && value === "no") return show("taken");
+    const n = Q.indexOf(q);
     if (n < N - 1) goTo(n + 1); else show("calc");
-  }, 240);
+  };
+  if (q.type === "choice") timer = setTimeout(next, 240); else next();   /* a beat to see the selection */
+}
+
+/* ---------- Age wheel: native scrolling, so it has the phone's own momentum ---------- */
+const ROW = 56;
+function liveWheel() {
+  const w = $(".wheel"), q = Q.find(x => x.type === "wheel"), rows = [...w.children];
+  const paint = () => {
+    const x = w.scrollTop / ROW, n = Math.max(0, Math.min(rows.length - 1, Math.round(x)));
+    for (let i = Math.max(0, n - 4); i <= Math.min(rows.length - 1, n + 4); i++) {
+      const d = Math.min(3, Math.abs(i - x));
+      rows[i].style.transform = `scale(${1.3 - d * .2})`; rows[i].style.opacity = Math.max(.15, 1 - d * .4);
+    }
+    S.live[q.id] = q.min + n; w.setAttribute("aria-valuenow", q.min + n);
+  };
+  const to = (n, smooth) => w.scrollTo({ top: n * ROW, behavior: smooth && !calm.matches ? "smooth" : "instant" });
+  to(valueOf(q) - q.min); paint();
+  w.addEventListener("scroll", paint, { passive: true });
+  w.addEventListener("click", e => { const n = rows.indexOf(e.target); if (n >= 0) to(n, true); });
+  w.addEventListener("keydown", e => {
+    const d = { ArrowDown: 1, ArrowUp: -1, PageDown: 5, PageUp: -5 }[e.key];
+    if (d) { e.preventDefault(); to(S.live[q.id] - q.min + d); }
+  });
+}
+function paintRange(el) {
+  const f = (el.value - el.min) / (el.max - el.min);
+  el.style.setProperty("--p", `calc(${f} * (100% - 34px) + 17px)`);
+}
+function paintPicks(say) {
+  const q = Q.find(x => x.type === "picks"), on = S.live[q.id] ??= [...(S.ans[q.id] || [])], box = $(".chips");
+  box.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", on.includes(b.dataset.pick)));
+  box.classList.toggle("full", on.length >= q.n);
+  $(`[data-ok=${q.id}]`).disabled = on.length !== q.n;
+  if (on.length) $("#picked").textContent = UI.picked[S.lang === "en" ? 1 : 0].replace("{i}", on.length).replace("{n}", q.n);
+  else $("#picked").innerHTML = L(q.hint);
 }
 
 /* ---------- Render ---------- */
 const thumb = spring(x => $("#thumb").style.transform = `translateX(${x * 100}%)`, .35);
+let ring = null;
 function render(enter) {
   document.documentElement.lang = S.lang;
+  document.body.dataset.scr = S.scr;
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === S.lang));
-  $("#back").hidden = !["quiz", "fit"].includes(S.scr);
-  $("#back").setAttribute("aria-label", UI[S.lang].back);
+  $("#back").hidden = !["quiz", "fit", "ask", "contact"].includes(S.scr);
+  $("#back").setAttribute("aria-label", t("back"));
   if (pager) pager.stop();
+  if (ring) ring.stop();
+  prog.hidden = !done(); prog.setAttribute("aria-label", t("progress")); prog.setAttribute("aria-valuenow", done()); fill(done());
   main.innerHTML = SCREENS[S.scr]();
   if (S.scr === "quiz") livePager();
+  if (S.scr === "fit") {
+    ring = spring(x => { $("#num").textContent = Math.round(x); $("#arc").style.strokeDashoffset = C * (1 - x / 100); }, 1.1);
+    if (enter) { ring.jump(0); ring.to(score(S.ans)); } else ring.jump(score(S.ans));
+  }
   if (enter) {
     main.firstElementChild.classList.add("in");
     scrollTo(0, 0);
@@ -308,10 +414,7 @@ function render(enter) {
 }
 function show(scr) {
   clearTimeout(timer); S.scr = scr; S.err = ""; render(true);
-  if (scr === "calc") timer = setTimeout(() => {
-    if (DEMO.out(S.ans)) return show("nofit");
-    S.score = DEMO.score(S.ans); show("fit");
-  }, 1700);
+  if (scr === "calc") timer = setTimeout(() => show("fit"), 1700);
 }
 
 /* ---------- Events ---------- */
@@ -322,28 +425,47 @@ $("#langs").addEventListener("click", e => {
 });
 $("#back").addEventListener("click", () => {
   clearTimeout(timer);
-  if (S.scr === "fit") return show("quiz");
+  const to = { fit: "quiz", ask: "fit", contact: "ask" }[S.scr];
+  if (to) return show(to);
   if (S.i) goTo(S.i - 1); else show("home");
 });
 main.addEventListener("click", e => {
-  const o = e.target.closest(".opt"); if (o) return pick(o);
-  const d = e.target.closest("[data-do]")?.dataset.do;
-  if (d === "start") show("quiz");
-  if (d === "skip") { S.draft = fresh().draft; show("skipped"); }
-  if (d === "again") { S = { lang: S.lang, ...fresh() }; show("home"); }
+  const b = e.target.closest("button"); if (!b) return;
+  const { q, o, ok, pick } = b.dataset, act = b.dataset.do;
+  if (o) {
+    b.parentNode.querySelectorAll(".opt").forEach(x => x.setAttribute("aria-pressed", x === b));
+    answer(Q.find(x => x.id === q), o);
+  }
+  if (ok) { const x = Q.find(y => y.id === ok); const v = valueOf(x); answer(x, Array.isArray(v) ? [...v] : v); }
+  if (pick) {
+    const on = S.live.partner, at = on.indexOf(pick);
+    if (at >= 0) on.splice(at, 1); else if (on.length < 5) on.push(pick);
+    paintPicks();
+  }
+  if (act === "start") show("quiz");
+  if (act === "ask") show("ask");
+  if (act === "minor") { S = { lang: S.lang, ...fresh() }; show("stop"); }
+  if (act === "skip") { S.draft = fresh().draft; show("skipped"); }
+  if (act === "again") { S = { lang: S.lang, ...fresh() }; show("home"); }
 });
-main.addEventListener("input", e => { if (e.target.id in S.draft) S.draft[e.target.id] = e.target.type === "checkbox" ? e.target.checked : e.target.value; });
+main.addEventListener("input", e => {
+  const el = e.target, id = el.dataset.r;
+  if (id) {
+    const q = Q.find(x => x.id === id), v = S.live[id] = +el.value, box = el.parentNode;
+    box.querySelector(".big span").textContent = v; box.querySelector(".sub").innerHTML = sayFor(q, v);
+    el.setAttribute("aria-valuetext", v + " " + q.unit); paintRange(el);
+  } else if (el.id in S.draft) S.draft[el.id] = el.value;
+});
 main.addEventListener("submit", e => {
   e.preventDefault();
-  const d = S.draft, phone = d.phone.trim(), insta = d.insta.trim().replace(/^@/, "");
-  const [err, id] = !d.name.trim() ? ["eName", "name"] : !phone && !insta ? ["eContact", "phone"]
-    : phone && !(/^\+?[\d ]+$/.test(phone) && phone.replace(/\D/g, "").length >= 6) ? ["ePhone", "phone"]
-    : insta && !/^[\w.]{1,30}$/.test(insta) ? ["eInsta", "insta"] : !d.consent ? ["eConsent", "consent"] : [""];
+  if (e.target.id === "fask") return show("contact");
+  const r = S.draft.reach.trim(), phone = /^\+?[\d ]+$/.test(r) && r.replace(/\D/g, "").length >= 6, insta = /^@?(?=.*[a-z])[\w.]{1,30}$/i.test(r);
+  const [err, id] = !S.draft.name.trim() ? ["eName", "name"] : !phone && !insta ? ["eReach", "reach"] : [""];
   if (!err) return show("thanks");
-  S.err = err; const p = $(".err"); p.textContent = UI[S.lang][err]; p.hidden = false; $("#" + id).focus();
+  S.err = err; const p = $(".err"); p.innerHTML = t(err); p.hidden = false; $("#" + id).focus();
 });
 addEventListener("keydown", e => {
-  if (S.scr !== "quiz" || e.altKey || e.metaKey || e.ctrlKey) return;
+  if (S.scr !== "quiz" || e.altKey || e.metaKey || e.ctrlKey || e.target.closest("input")) return;
   if (e.key === "ArrowLeft" && S.i > 0) goTo(S.i - 1);
   if (e.key === "ArrowRight" && S.i < reach()) goTo(S.i + 1);
 });
@@ -352,7 +474,7 @@ addEventListener("keydown", e => {
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => S);
 const start = d => {
-  if (d && d.scr in SCREENS) S = { ...S, ...d };
+  if (d && d.v === 2 && d.scr in SCREENS) S = { ...S, ...d };
   thumb.jump(S.lang === "en" ? 1 : 0);
   if (S.scr === "calc") show("calc"); else render();
 };

@@ -212,7 +212,7 @@ const N = Q.length, STEPS = N + 2;   /* + free question + contact */
    Paste the Apps Script web app URL (ends in /exec) between the quotes.
    Empty = demo: nothing is sent and the score is an example.
    Weights and exit rules live only on the server. */
-const API_URL = "";
+const API_URL = "https://script.google.com/macros/s/AKfycbxkWW8T4vv1dICiAqxFyyVwZRvy6eKA_z1I4ci6AEeiqRer_NP-yKf5dKj89EnQJ9Fu/exec";
 const DEMO = !API_URL;
 async function api(action, extra = {}) {
   const body = { action, lang: S.lang, answers: S.ans, ...extra };

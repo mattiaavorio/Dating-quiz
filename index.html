@@ -206,14 +206,15 @@ const N = Q.length, STEPS = N + 2;   /* + free question + contact */
    In the live quiz this moves to the server, so nobody can read it. */
 const VALUES = ["humor", "cook", "active", "ambition", "communication", "respect"];   /* six, she picks five */
 const WEIGHTS = {
+  looking: a => ({ long: 15, short: 8, fun: 4 })[a],
   age: a => a >= 24 && a <= 36 ? 10 : 5,
   height: a => a >= 155 && a <= 173 ? 10 : 5,
   home: a => ({ bcn: 15, spain: 8, trip: 3 })[a],
   sunday: a => ({ sport: 10, sea: 10, sleep: 6, club: 3 })[a],
   sport: a => Math.min(a, 4) / 4 * 15,
   sex: a => a / 10,
-  partner: a => a.filter(x => VALUES.includes(x)).length * 6
-};                                    /* "looking" and "why" do not count */
+  partner: a => a.filter(x => VALUES.includes(x)).length * 3
+};                                    /* "why" does not count */
 const score = ans => Math.round(Object.entries(WEIGHTS).reduce((sum, [id, f]) => sum + f(ans[id]), 0));
 
 /* Who leaves the quiz, and on which screen. Checked after every answer. */

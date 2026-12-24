@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz de la tarjeta</title>
+<meta name="claude:search" content="Mock of a short bilingual dating quiz reached from the QR code on a paper card. The visitor picks Spanish or English at the top, flips an ivory name card on the landing page, answers eight questions by tapping or swiping, and sees a result with a demo contact form that sends nothing. Deep wine background, ivory card, Apple-style spring motion.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3d0716">
+<style>
+@font-face{font-family:Firma;src:url(data:font/woff2;base64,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) format("woff2")}
+:root{color-scheme:dark;--wine:#3d0716;--deep:#25030c;--ivory:#fff4ef;--rose:#eebfc2;--red:#e5203f;--fill:rgba(255,226,226,.11);--line:rgba(255,226,226,.2)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+html{-webkit-text-size-adjust:100%;background:var(--deep)}
+body{margin:0;color:var(--ivory);background:radial-gradient(120% 70% at 50% -8%,#7d1230 0,#560b20 38%,transparent 78%) no-repeat,linear-gradient(var(--wine),var(--deep)) no-repeat;background-attachment:fixed;
+  font:1.0625rem/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ivory);outline-offset:3px}
+h1:focus,h2:focus{outline:none}
+h1,h2,p{margin:0}
+h1,h2{font-weight:650;font-size:clamp(2rem,1.25rem + 3.6vw,3.25rem);line-height:1.06;letter-spacing:-.028em;text-wrap:balance}
+p{text-wrap:pretty}
+.sub{color:var(--rose);font-size:1.1875rem;line-height:1.4;letter-spacing:-.005em}
+.tiny{color:var(--rose);text-wrap:balance;font-size:.9375rem}
+
+#app{min-height:100%;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 0 max(20px,env(safe-area-inset-bottom))}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 16px;position:relative;z-index:2}
+#back{width:44px;height:44px;border-radius:50%;background:var(--fill);display:grid;place-items:center;transition:transform .25s,background .25s}
+#langs{grid-column:2;display:grid;grid-template-columns:1fr 1fr;position:relative;padding:3px;border-radius:99px;background:var(--fill);box-shadow:inset 0 0 0 1px rgba(255,226,226,.08)}
+#langs button{position:relative;min-height:44px;padding:0 20px;border-radius:99px;font-size:1rem;font-weight:550;transition:color .2s}
+#langs [aria-pressed=true]{color:var(--wine)}
+#thumb{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:99px;background:var(--ivory);box-shadow:0 2px 8px rgba(20,0,6,.35)}
+
+main{flex:1;display:flex;flex-direction:column}
+.scr{flex:1;display:flex;flex-direction:column;width:100%;max-width:520px;margin:auto;padding:0 24px}
+.in{animation:in .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+
+.cta{display:block;width:100%;min-height:58px;padding:12px 24px;border-radius:99px;background:var(--ivory);color:var(--wine);font-size:1.1875rem;font-weight:620;letter-spacing:-.01em;transition:transform .35s cubic-bezier(.2,.9,.3,1),background .2s}
+.txt{min-height:48px;width:100%;color:var(--rose);font-weight:500}
+.cta:active,#back:active,.opt:active{transform:scale(.97);transition-duration:.09s}
+.cta:active{background:#ffdcd8}
+
+/* The card */
+.scene{perspective:1100px;display:grid;place-items:center;flex:1;padding:28px 0 32px}
+.hold{--w:min(80vw,340px,54vh);width:var(--w);aspect-ratio:1.545;transform:rotate(-5deg);position:relative}
+.hold::after{content:"";position:absolute;inset:14% 5% -9%;border-radius:20px;background:rgba(18,0,5,.6);filter:blur(22px);z-index:-1}
+.card{display:block;width:100%;height:100%;padding:0;position:relative;transform-style:preserve-3d;touch-action:pan-y;cursor:grab;border-radius:10px}
+.card:active{cursor:grabbing}
+.face{position:absolute;inset:0;border-radius:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;align-content:center;overflow:hidden;color:var(--wine);background:linear-gradient(160deg,#fffaf6,#f6e4dd);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 #dcbcb5}
+.name{font:calc(var(--w)*.3)/1 Firma,"Snell Roundhand",cursive;text-shadow:0 1px 0 #fff;padding:.1em .16em 0 0}
+.back{transform:rotateY(180deg);background:linear-gradient(160deg,#ef2f4d,#cf1535);color:#fff;box-shadow:inset 0 1px 0 #ff8a99,inset 0 -2px 0 #93091f;padding:0 12%;font-size:calc(var(--w)*.072);line-height:1.2;font-weight:620;letter-spacing:-.02em;text-wrap:balance}
+.score{font:calc(var(--w)*.4)/.95 Firma,cursive}
+.score+small{font-size:max(14px,calc(var(--w)*.05));font-weight:550}
+
+.home{text-align:center}
+.home .words{display:grid;gap:14px;padding-bottom:28px}
+.home h1{white-space:pre-line}
+.home .go{display:grid;gap:14px}
+
+/* Quiz pager */
+.quiz{flex:1;display:flex;flex-direction:column;width:100%;max-width:568px;margin:0 auto;overflow:clip}
+.prog{height:5px;margin:22px 24px 0;border-radius:9px;background:var(--fill);overflow:hidden}
+.prog i{display:block;height:100%;border-radius:9px;background:var(--ivory);transform-origin:0 0}
+.track{flex:1;display:flex;touch-action:pan-y}
+.q{flex:0 0 100%;padding:0 24px;display:flex;flex-direction:column}
+.q hgroup{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:28px 0}
+.count{font-size:.9375rem;color:var(--rose);font-variant-numeric:tabular-nums}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:64px;padding:12px 22px;border-radius:22px;background:var(--fill);box-shadow:inset 0 1px 0 var(--line);text-align:start;font-size:1.125rem;line-height:1.25;font-weight:530;transition:transform .35s cubic-bezier(.2,.9,.3,1),background .2s,color .2s}
+@media(hover:hover){.opt:hover{background:rgba(255,226,226,.17)}}
+.opt svg{flex:none;opacity:0;transform:scale(.5);transition:.25s cubic-bezier(.2,.9,.3,1)}
+.opt[aria-pressed=true]{background:var(--ivory);color:var(--wine)}
+.opt[aria-pressed=true] svg{opacity:1;transform:none}
+
+.calc,.end{text-align:center}
+.calc .hold{animation:sway 1.3s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(3deg)}}
+.calc .words,.end .words{display:grid;gap:14px;padding-bottom:36px}
+.calc{padding-bottom:12vh}
+.end .words h1,.fit h1{font-size:clamp(1.9rem,1.3rem + 3vw,2.6rem)}
+
+.fit .scene{flex:none;padding:26px 0 34px}
+.fit .hold{--w:min(56vw,230px)}
+.fit .words{display:grid;gap:8px;text-align:center}
+form{display:grid;gap:12px;margin-top:22px}
+.box{border-radius:22px;background:var(--fill);box-shadow:inset 0 1px 0 var(--line)}
+.f{display:grid;grid-template-columns:7rem 1fr;align-items:center;padding-left:20px;position:relative}
+.f+.f::before{content:"";position:absolute;left:20px;right:0;top:0;height:1px;background:var(--line)}
+.f input{min-height:54px;width:100%;border:0;background:none;padding:0 18px 0 0;font-size:1.0625rem;outline:none}
+.f input::placeholder{color:var(--rose);opacity:.8}
+.f:focus-within{box-shadow:0 0 0 2px var(--ivory);border-radius:16px}
+.ok{display:flex;align-items:center;gap:14px;min-height:48px;cursor:pointer}
+.ok input{appearance:none;-webkit-appearance:none;flex:none;margin:0;width:50px;height:30px;border-radius:99px;background:rgba(255,226,226,.24);position:relative;transition:background .25s;cursor:pointer}
+.ok input::after{content:"";position:absolute;top:2px;left:2px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(20,0,6,.35);transition:transform .3s cubic-bezier(.2,.9,.3,1)}
+.ok input:checked{background:var(--red)}
+.ok input:checked::after{transform:translateX(20px)}
+.err{background:var(--ivory);color:#a30d2a;border-radius:16px;padding:10px 18px;font-weight:550;font-size:1rem}
+
+@media(min-width:860px) and (min-height:520px){
+  .home,.end{max-width:1080px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;align-content:center;column-gap:64px;padding:0 48px;text-align:left}
+  .home .scene,.end .scene{grid-row:1/3}
+  .home .hold,.end .hold{--w:min(38vw,440px,66vh)}
+  .home .words,.end .words{align-self:end}
+  .home .go,.end .go{align-self:start;max-width:360px;width:100%}
+  .txt{text-align:left;padding:0}.fit .txt{text-align:center}
+  .quiz{flex:0 1 640px;margin:auto}
+  .calc{padding-bottom:0;flex:0 1 600px}
+}
+@media(max-height:640px){.scene{padding:18px 0 24px}.hold{--w:min(70vw,44vh)}.home .words{padding-bottom:18px;gap:8px}.opt{min-height:54px}.q hgroup{padding:16px 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}.calc .hold{animation:none}.in{animation:fade .2s both}@keyframes fade{from{opacity:0}}}
+@media(prefers-contrast:more){:root{--rose:#ffe4e4;--fill:#5c1528;--line:#ffd9d9}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <button id="back" type="button" hidden><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2 2 10l8 8"/></svg></button>
+    <div id="langs" role="group" aria-label="Idioma / Language">
+      <span id="thumb"></span>
+      <button type="button" data-lang="es" lang="es">Español</button>
+      <button type="button" data-lang="en" lang="en">English</button>
+    </div>
+  </header>
+  <main id="main"></main>
+</div>
+<script>
+"use strict";
+{
+/* ---------- Texts ---------- */
+const UI = {
+  es: {
+    back: "Atrás", title: "Lo has escaneado.\nQué valiente.",
+    sub: "Puede ser tu mejor decisión del día. O, como mínimo, una buena anécdota.",
+    time: "Ocho preguntas, un minuto. Sales cuando quieras.", start: "Vamos a verlo",
+    card: "Girar la tarjeta", cardBack: "Sí, me he hecho tarjetas.", count: "Pregunta {i} de {n}",
+    calc: "Un momento, lo consulto con mi nonna", calcSub: "Está mirando tus respuestas.",
+    fit: "Oye, encajamos", fitHigh: "Mi nonna ya pone la mesa", of: "de 100",
+    fitText: "Si te apetece que nos veamos, dime cómo te encuentro.",
+    name: "Nombre", phone: "Teléfono", insta: "Instagram", hint: "Teléfono o Instagram. Con uno basta.",
+    consent: "Sí, quiero que Mattia me escriba", send: "Enviar a Mattia", skip: "Terminar sin dejar mis datos",
+    demo: "Demo: no se envía ni se guarda nada.",
+    eName: "Escribe tu nombre.", eContact: "Deja un teléfono o tu Instagram.", ePhone: "Revisa el teléfono: solo cifras, espacios y un + al principio.",
+    eInsta: "Revisa el usuario de Instagram: letras, números, puntos y guiones bajos.", eConsent: "Activa el permiso para que pueda escribirte.",
+    thanks: "Hecho, {name}", thanksText: "Ahora me toca a mí pensar un primer mensaje decente.",
+    skipT: "Sin problema", skipText: "No se ha guardado nada. Mi tarjeta sigue sirviendo de marcapáginas.",
+    nofit: "Esta vez no encajamos", nofitText: "Me ha gustado que jugaras. Quédate la tarjeta, que de marcapáginas funciona.",
+    stop: "Hasta aquí llegamos", stopText: "Este juego es solo para mayores de 18. No se ha guardado nada. ¡Que vaya muy bien!",
+    again: "Volver a empezar"
+  },
+  en: {
+    back: "Back", title: "You scanned it.\nBrave move.",
+    sub: "Could be your best decision today. Or, at the very least, a good story.",
+    time: "Eight questions, one minute. Leave whenever you like.", start: "Let’s find out",
+    card: "Flip the card", cardBack: "Yes, I had cards made.", count: "Question {i} of {n}",
+    calc: "One second, I’m asking my nonna", calcSub: "She’s reading your answers.",
+    fit: "Look at that, we fit", fitHigh: "My nonna is setting the table", of: "out of 100",
+    fitText: "If you’d like to meet up, tell me how to find you.",
+    name: "Name", phone: "Phone", insta: "Instagram", hint: "Phone or Instagram. One is plenty.",
+    consent: "Yes, I’d like Mattia to message me", send: "Send to Mattia", skip: "Finish without leaving my details",
+    demo: "Demo: nothing is sent or saved.",
+    eName: "Add your name.", eContact: "Leave a phone number or your Instagram.", ePhone: "Check the phone number: digits, spaces and a + at the start only.",
+    eInsta: "Check the Instagram username: letters, numbers, dots and underscores.", eConsent: "Turn on permission so I can message you.",
+    thanks: "Done, {name}", thanksText: "Now it’s on me to come up with a decent first message.",
+    skipT: "No problem at all", skipText: "Nothing was saved. The card still makes a good bookmark.",
+    nofit: "Not a fit this time", nofitText: "I’m glad you played. Keep the card, it makes a good bookmark.",
+    stop: "This is where we stop", stopText: "This game is for over-18s only. Nothing was saved. Take care!",
+    again: "Start over"
+  }
+};
+/* Each option: [id, español, english]. Ids match the existing backend. */
+const Q = [
+  { id: "age", es: "¿Cuántos años tienes?", en: "How old are you?", o: [["a", "Menos de 18", "Under 18"], ["b", "18 a 24", "18 to 24"], ["c", "25 a 34", "25 to 34"], ["d", "35 o más", "35 or over"]] },
+  { id: "single", es: "¿Cómo andas de amores?", en: "What’s your love life up to?", o: [["a", "Soltera", "Single"], ["b", "Es complicado", "It’s complicated"], ["c", "Tengo pareja", "I’m with someone"]] },
+  { id: "looking", es: "¿Y qué te apetece?", en: "So what are you after?", o: [["a", "Algo serio", "Something serious"], ["b", "Ir viendo", "Let’s see where it goes"], ["c", "Solo amistad", "Just friends"]] },
+  { id: "smoke", es: "¿Fumas?", en: "Do you smoke?", o: [["a", "No", "No"], ["b", "Solo de fiesta", "Only at parties"], ["c", "Sí", "Yes"]] },
+  { id: "pizza", es: "¿Piña en la pizza?", en: "Pineapple on pizza?", hes: "Recuerda que esto lo va a leer un italiano.", hen: "Remember, an Italian is going to read this.", o: [["a", "Jamás", "Never"], ["b", "Alguna vez", "It has happened"], ["c", "Siempre, y sin remordimientos", "Always, no regrets"]] },
+  { id: "sunday", es: "Domingo, doce del mediodía. ¿Dónde estás?", en: "Sunday, noon. Where are you?", o: [["a", "En la playa o en el monte", "On a beach or up a hill"], ["b", "De vermut, y va para largo", "At a vermouth that will run long"], ["c", "Sofá, manta y serie", "Sofa, blanket, series"], ["d", "Aún no he vuelto del sábado", "Still not home from Saturday"]] },
+  { id: "plan", es: "Primera cita. ¿Qué hacemos?", en: "First date. What are we doing?", o: [["a", "Un café", "Coffee"], ["b", "Unas copas", "Drinks"], ["c", "Cenar", "Dinner"], ["d", "Sorpréndeme", "Surprise me"]] },
+  { id: "text", es: "Te escriben. ¿Cuándo contestas?", en: "You get a text. When do you reply?", o: [["a", "En minutos", "Within minutes"], ["b", "En unas horas", "In a few hours"], ["c", "Con la próxima luna llena", "Next full moon"]] }
+];
+const N = Q.length;
+
+/* MOCK ONLY: simulates the result. In the real quiz the server decides, so the rules stay private. */
+const DEMO = {
+  out: a => a.single === "c" || a.looking === "c",
+  minus: { singleb: 12, lookingb: 4, smokeb: 3, smokec: 8, pizzab: 5, pizzac: 15, sundayc: 2, textb: 3, textc: 9 },
+  score: a => 98 - Object.entries(a).reduce((s, [k, v]) => s + (DEMO.minus[k + v] || 0), 0)
+};
+
+/* ---------- State ---------- */
+const $ = s => document.querySelector(s), main = $("#main");
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const fresh = () => ({ scr: "home", i: 0, ans: {}, score: 0, err: "", draft: { name: "", phone: "", insta: "", consent: false } });
+let S = { lang: /^en/i.test(navigator.language || "") ? "en" : "es", ...fresh() };
+const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const t = (k, v = {}) => esc(UI[S.lang][k].replace(/\{(\w+)\}/g, (m, x) => x in v ? v[x] : m));
+
+/* ---------- Spring: always starts from the live value and velocity ---------- */
+function spring(set, response = .4, damping = 1) {
+  const k = (2 * Math.PI / response) ** 2, c = 4 * Math.PI * damping / response;
+  let raf = 0, last = 0;
+  const s = {
+    x: 0, v: 0, goal: 0,
+    stop() { cancelAnimationFrame(raf); raf = 0; },
+    jump(x) { s.stop(); s.x = s.goal = x; s.v = 0; set(x); },
+    to(goal, v = s.v) {
+      if (calm.matches) return s.jump(goal);
+      s.goal = goal; s.v = v;
+      if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+    }
+  };
+  function tick(now) {
+    let dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now;
+    for (; dt > 0; dt -= .004) { const h = Math.min(dt, .004); s.v += (-k * (s.x - s.goal) - c * s.v) * h; s.x += s.v * h; }
+    if (Math.abs(s.x - s.goal) < .0005 && Math.abs(s.v) < .005) return s.jump(s.goal);
+    set(s.x); raf = requestAnimationFrame(tick);
+  }
+  return s;
+}
+const project = v => v * .19;                       /* where a flick would come to rest */
+const band = (d, size) => d * size * .55 / (size + .55 * Math.abs(d));
+
+/* 1:1 horizontal drag. Commits after 10px and leaves vertical scrolling alone. */
+function drag(el, { start, move, end }) {
+  let id = null, x0, y0, on, hist, moved = false;
+  el.addEventListener("pointerdown", e => { if (id !== null || e.button) return; id = e.pointerId; x0 = e.clientX; y0 = e.clientY; on = moved = false; hist = [[e.timeStamp, x0]]; });
+  el.addEventListener("pointermove", e => {
+    if (e.pointerId !== id) return;
+    const dx = e.clientX - x0;
+    if (!on) {
+      if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(e.clientY - y0)) return;
+      on = moved = true; x0 = e.clientX; el.setPointerCapture(id); start();
+    }
+    hist.push([e.timeStamp, e.clientX]); if (hist.length > 6) hist.shift();
+    move(e.clientX - x0, e.clientY - y0);
+  });
+  const up = e => {
+    if (e.pointerId !== id) return; id = null;
+    if (!on) return; on = false;
+    const [a, b] = hist[0], fresh = e.timeStamp - hist.at(-1)[0] < 80, dt = (hist.at(-1)[0] - a) / 1000;
+    end(fresh && dt > 0 ? (hist.at(-1)[1] - b) / dt : 0);
+  };
+  el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+  el.addEventListener("click", e => { if (moved && e.detail) { e.stopPropagation(); e.preventDefault(); } moved = false; }, true);
+}
+
+/* ---------- Card ---------- */
+const cardHTML = front => `<div class="scene"><div class="hold"><button class="card" type="button" aria-label="${front ? S.score + " " + t("of") : "Mattia. " + t("card")}">
+  <span class="face">${front || `<span class="name">Mattia</span>`}</span><span class="face back">${t("cardBack")}</span></button></div></div>`;
+let ry = null;
+function liveCard(keep) {
+  const el = $(".card"); if (!el) return;
+  let y = 0, x = 0, from = 0;
+  const paint = () => el.style.transform = `rotateX(${x}deg) rotateY(${y}deg)`;
+  const sy = spring(v => { y = v; paint(); }, .55, .8), sx = spring(v => { x = v; paint(); }, .4);
+  if (ry) ry.stop();
+  sy.jump(keep && ry ? ry.goal : 0); ry = sy;
+  drag(el, {
+    start() { sy.stop(); sx.stop(); from = y; },
+    move(dx, dy) { sy.x = y = from + dx * .7; sx.x = x = Math.max(-18, Math.min(18, -dy * .15)); paint(); },
+    end(v) { v *= .7; sy.to(Math.round((y + Math.max(-180, Math.min(180, project(v)))) / 180) * 180, v); sx.to(0, 0); }
+  });
+  el.addEventListener("click", () => sy.to(sy.goal + 180));
+}
+
+/* ---------- Screens ---------- */
+const TICK = `<svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 8.5 5.5 5.5L18 2"/></svg>`;
+const end = (title, text, demo) => `<section class="scr end">${cardHTML()}<div class="words"><h1 tabindex="-1">${title}</h1><p class="sub">${t(text)}</p>${demo ? `<p class="tiny">${t("demo")}</p>` : ""}</div><div class="go"><button class="cta" data-do="again">${t("again")}</button></div></section>`;
+const SCREENS = {
+  home: () => `<section class="scr home">${cardHTML()}<div class="words"><h1 tabindex="-1">${t("title")}</h1><p class="sub">${t("sub")}</p></div>
+    <div class="go"><button class="cta" data-do="start">${t("start")}</button><p class="tiny">${t("time")}</p></div></section>`,
+  quiz: () => `<section class="quiz"><div class="prog"><i></i></div><div class="track">${Q.map((q, n) => `<div class="q"><hgroup><p class="count">${t("count", { i: n + 1, n: N })}</p><h2 tabindex="-1">${esc(q[S.lang])}</h2>${q.hes ? `<p class="sub">${esc(q["h" + S.lang])}</p>` : ""}</hgroup>
+    <div class="opts">${q.o.map(o => `<button class="opt" type="button" data-q="${n}" data-o="${o[0]}" aria-pressed="${S.ans[q.id] === o[0]}"><span>${esc(o[S.lang === "es" ? 1 : 2])}</span>${TICK}</button>`).join("")}</div></div>`).join("")}</div></section>`,
+  calc: () => `<section class="scr calc">${cardHTML()}<div class="words"><h1 tabindex="-1">${t("calc")}</h1><p class="sub">${t("calcSub")}</p></div></section>`,
+  fit: () => `<section class="scr fit">${cardHTML(`<span class="score">${S.score}</span><small>${t("of")}</small>`)}
+    <div class="words"><h1 tabindex="-1">${t(S.score >= 80 ? "fitHigh" : "fit")}</h1><p class="sub">${t("fitText")}</p></div>
+    <form novalidate><div class="box">
+      ${[["name", "text", "given-name", 60], ["phone", "tel", "tel", 25], ["insta", "text", "off", 31]].map(f => `<div class="f"><label for="${f[0]}">${t(f[0])}</label><input id="${f[0]}" type="${f[1]}" autocomplete="${f[2]}" maxlength="${f[3]}" ${f[0] === "insta" ? `placeholder="@" autocapitalize="none" spellcheck="false"` : ""} value="${esc(S.draft[f[0]])}"></div>`).join("")}
+    </div><p class="tiny">${t("hint")}</p>
+    <label class="ok"><input type="checkbox" role="switch" id="consent" ${S.draft.consent ? "checked" : ""}><span>${t("consent")}</span></label>
+    <p class="err" role="alert" ${S.err ? "" : "hidden"}>${S.err ? t(S.err) : ""}</p>
+    <button class="cta">${t("send")}</button><button class="txt" type="button" data-do="skip">${t("skip")}</button><p class="tiny" style="text-align:center">${t("demo")}</p></form></section>`,
+  thanks: () => end(t("thanks", { name: S.draft.name.trim() }), "thanksText", true),
+  skipped: () => end(t("skipT"), "skipText"),
+  nofit: () => end(t("nofit"), "nofitText"),
+  stop: () => end(t("stop"), "stopText")
+};
+
+/* ---------- Pager ---------- */
+let pager = null, timer = 0;
+const reach = () => { let n = 0; while (n < N - 1 && S.ans[Q[n].id]) n++; return n; };
+function livePager() {
+  const track = $(".track"), bar = $(".prog i"), pages = [...track.children];
+  const paint = x => { track.style.transform = `translateX(${-x * 100}%)`; bar.style.transform = `scaleX(${Math.max(.02, Math.min(1, (x + 1) / N))})`; };
+  pager = spring(paint, .42);
+  pager.page = n => { S.i = n; pages.forEach((p, i) => p.inert = i !== n); };
+  pager.page(S.i); pager.jump(S.i);
+  let from = 0, max = 0;
+  drag(track, {
+    start() { clearTimeout(timer); pager.stop(); from = pager.x; max = reach(); },
+    move(dx) {
+      const w = track.clientWidth; let x = from - dx / w;
+      if (x < 0) x = band(x, 1); if (x > max) x = max + band(x - max, 1);
+      pager.x = x; paint(x);
+    },
+    end(v) {
+      v = -v / track.clientWidth;
+      const near = Math.round(pager.x + project(v));
+      goTo(Math.max(0, S.i - 1, Math.min(near, S.i + 1, max)), v);   /* one page at a time */
+    }
+  });
+}
+function goTo(n, v) { pager.page(n); pager.to(n, v); main.querySelectorAll(".q h2")[n].focus({ preventScroll: true }); }
+
+function pick(btn) {
+  const n = +btn.dataset.q, q = Q[n];
+  S.ans[q.id] = btn.dataset.o;
+  btn.parentNode.querySelectorAll(".opt").forEach(b => b.setAttribute("aria-pressed", b === btn));
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    if (q.id === "age" && S.ans.age === "a") { S.ans = {}; return show("stop"); }
+    if (n < N - 1) goTo(n + 1); else show("calc");
+  }, 240);
+}
+
+/* ---------- Render ---------- */
+const thumb = spring(x => $("#thumb").style.transform = `translateX(${x * 100}%)`, .35);
+function render(enter) {
+  document.documentElement.lang = S.lang;
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === S.lang));
+  $("#back").hidden = !["quiz", "fit"].includes(S.scr);
+  $("#back").setAttribute("aria-label", UI[S.lang].back);
+  if (pager) pager.stop();
+  main.innerHTML = SCREENS[S.scr]();
+  liveCard(!enter);
+  if (S.scr === "quiz") livePager();
+  if (enter) {
+    main.firstElementChild.classList.add("in");
+    scrollTo(0, 0);
+    (S.scr === "quiz" ? main.querySelectorAll("h2")[S.i] : $("h1")).focus({ preventScroll: true });
+  }
+}
+function show(scr) {
+  clearTimeout(timer); S.scr = scr; S.err = ""; render(true);
+  if (scr === "calc") timer = setTimeout(() => {
+    if (DEMO.out(S.ans)) return show("nofit");
+    S.score = DEMO.score(S.ans); show("fit");
+  }, 1700);
+}
+
+/* ---------- Events ---------- */
+$("#langs").addEventListener("click", e => {
+  const l = e.target.closest("[data-lang]")?.dataset.lang;
+  if (!l || l === S.lang) return;
+  S.lang = l; thumb.to(l === "en" ? 1 : 0); render();
+});
+$("#back").addEventListener("click", () => {
+  clearTimeout(timer);
+  if (S.scr === "fit") return show("quiz");
+  if (S.i) goTo(S.i - 1); else show("home");
+});
+main.addEventListener("click", e => {
+  const o = e.target.closest(".opt"); if (o) return pick(o);
+  const d = e.target.closest("[data-do]")?.dataset.do;
+  if (d === "start") show("quiz");
+  if (d === "skip") { S.draft = fresh().draft; show("skipped"); }
+  if (d === "again") { S = { lang: S.lang, ...fresh() }; show("home"); }
+});
+main.addEventListener("input", e => { if (e.target.id in S.draft) S.draft[e.target.id] = e.target.type === "checkbox" ? e.target.checked : e.target.value; });
+main.addEventListener("submit", e => {
+  e.preventDefault();
+  const d = S.draft, phone = d.phone.trim(), insta = d.insta.trim().replace(/^@/, "");
+  const [err, id] = !d.name.trim() ? ["eName", "name"] : !phone && !insta ? ["eContact", "phone"]
+    : phone && !(/^\+?[\d ]+$/.test(phone) && phone.replace(/\D/g, "").length >= 6) ? ["ePhone", "phone"]
+    : insta && !/^[\w.]{1,30}$/.test(insta) ? ["eInsta", "insta"] : !d.consent ? ["eConsent", "consent"] : [""];
+  if (!err) return show("thanks");
+  S.err = err; const p = $(".err"); p.textContent = UI[S.lang][err]; p.hidden = false; $("#" + id).focus();
+});
+addEventListener("keydown", e => {
+  if (S.scr !== "quiz" || e.altKey || e.metaKey || e.ctrlKey) return;
+  if (e.key === "ArrowLeft" && S.i > 0) goTo(S.i - 1);
+  if (e.key === "ArrowRight" && S.i < reach()) goTo(S.i + 1);
+});
+
+/* ---------- Start (keeps your place if the preview is updated) ---------- */
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => S);
+const start = d => {
+  if (d && d.scr in SCREENS) S = { ...S, ...d };
+  thumb.jump(S.lang === "en" ? 1 : 0);
+  if (S.scr === "calc") show("calc"); else render();
+};
+if (hot?.ready) hot.ready(start); else start(hot?.data);
+}
+</script>
+</body>
+</html>
